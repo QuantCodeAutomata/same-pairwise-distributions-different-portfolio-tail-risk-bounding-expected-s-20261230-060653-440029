@@ -1,6 +1,7 @@
 """Pair density, Sarmanov family and exact shortfall pipeline (sections 5.1 and 6)."""
 
 from fractions import Fraction
+from itertools import permutations
 
 import numpy as np
 import pytest
@@ -145,3 +146,31 @@ def test_tail_functions_reject_bad_input() -> None:
         tail.tail_moment(0, Fraction(4), Fraction(0))
     with pytest.raises(ValueError):
         model.positive_octant_probability(Fraction(1))
+
+
+def test_determinant_certificate_counts_of_proposition_51() -> None:
+    plus = model.determinant_certificate(1)
+    assert plus[(0, 0, 0)] == 27
+    assert sum(v > 0 for v in plus.values()) == 207
+    assert sum(v == 0 for v in plus.values()) == 9
+    minus = model.determinant_certificate(-1)
+    negative = {index: v for index, v in minus.items() if v < 0}
+    assert set(negative) == {(1, 1, 5), (1, 5, 1), (5, 1, 1)}
+    assert set(negative.values()) == {-54}
+    assert all(minus[index] == 135 for index in permutations((0, 2, 5)))
+
+
+@pytest.mark.parametrize("sign", [-1, 1])
+def test_determinant_certificate_matches_the_determinant(sign: int) -> None:
+    u, v, w = 0.3, 0.7, 0.9
+    hessian = np.array([[0.0, w, v], [w, 0.0, u], [v, u, 0.0]])
+    tilt = 1.0 + sign * 2.0 / 3.0 * u * v * w
+    diagonal = tilt * np.diag([1 + 2 * u**2, 1 + 2 * v**2, 1 + 2 * w**2])
+    determinant = np.linalg.det(diagonal - 1.5 * sign * 2.0 / 3.0 * hessian)
+    big = [x / (1 - x) for x in (u, v, w)]
+    total = sum(
+        c * big[0] ** i * big[1] ** j * big[2] ** k
+        for (i, j, k), c in model.determinant_certificate(sign).items()
+    )
+    scale = ((1 - u) * (1 - v) * (1 - w)) ** 5
+    assert total * scale == pytest.approx(27 * determinant, rel=1e-9)

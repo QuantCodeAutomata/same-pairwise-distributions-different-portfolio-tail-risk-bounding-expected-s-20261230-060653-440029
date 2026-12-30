@@ -1,6 +1,7 @@
 """Table 1, the $6 million boundary and Proposition 5.1 (sections 5.1 and 6.2)."""
 
 from fractions import Fraction
+from itertools import permutations
 
 import numpy as np
 
@@ -59,6 +60,29 @@ def curvature_rows() -> list[dict]:
             "smallest_eigenvalue_minus_kappa": slack,
             "admissible_by_proposition": abs(theta) <= limit + 1e-12,
             "positive_on_grid": slack > 0,
+        })
+    return rows
+
+
+def certificate_rows() -> list[dict]:
+    """Coefficient counts of the determinant certificate behind Proposition 5.1."""
+    rows = []
+    for sign in (1, -1):
+        coefficients = model.determinant_certificate(sign)
+        values = list(coefficients.values())
+        rows.append({
+            "sign": sign,
+            "positive": sum(value > 0 for value in values),
+            "zero": sum(value == 0 for value in values),
+            "negative": sum(value < 0 for value in values),
+            "constant_term": coefficients[(0, 0, 0)],
+            "negative_values": " ".join(str(v) for v in sorted({v for v in values if v < 0})),
+            "negative_exponents": " ".join(
+                "".join(map(str, index)) for index, v in coefficients.items() if v < 0
+            ),
+            "values_at_perm_025": " ".join(
+                str(v) for v in sorted({coefficients[i] for i in permutations((0, 2, 5))})
+            ),
         })
     return rows
 
@@ -131,9 +155,11 @@ def main() -> None:
     reporting.save_csv("exp1_comparison.csv", comparison_rows(summary))
     curvature = curvature_rows()
     reporting.save_csv("exp1_curvature.csv", curvature)
+    certificate = certificate_rows()
+    reporting.save_csv("exp1_certificate.csv", certificate)
     monotonicity = monotonicity_rows()
     reporting.save_csv("exp1_monotonicity.csv", monotonicity)
-    for row in rows + curvature + monotonicity + comparison_rows(summary):
+    for row in rows + curvature + certificate + monotonicity + comparison_rows(summary):
         print(row)
 
 

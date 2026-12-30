@@ -1,9 +1,13 @@
 """Pair density g, its distribution function and the Sarmanov family (section 5)."""
 
 from fractions import Fraction
+from itertools import product
+from math import comb
 
 import numpy as np
 from numpy.typing import ArrayLike
+from sympy.polys.domains import ZZ
+from sympy.polys.rings import ring
 
 from src import config
 
@@ -68,3 +72,28 @@ def positive_octant_probability(theta: Fraction) -> Fraction:
     if abs(theta) > config.THETA_MAX:
         raise ValueError("theta outside the admissible family")
     return Fraction(1, 8) + theta * Fraction(9, 40) ** 3
+
+
+def determinant_certificate(sign: int) -> dict[tuple[int, int, int], int]:
+    """Coefficients of the leading-minor certificate in the proof of Proposition 5.1.
+
+    27 det B = d^3 a(u) a(v) a(w) - 9 d sum u^2 a(u) - 54 sign u v w with
+    a(u) = 1 + 2 u^2 and d = 3 + 2 sign u v w.  After u = U / (1 + U) (likewise
+    v, w) and multiplication by ((1 + U)(1 + V)(1 + W))^5, returns the
+    coefficient of every U^i V^j W^k, 0 <= i, j, k <= 5.
+    """
+    if sign not in (-1, 1):
+        raise ValueError("sign must be -1 or 1")
+    _, u, v, w = ring("u v w", ZZ)
+    a = [1 + 2 * x**2 for x in (u, v, w)]
+    d = 3 + 2 * sign * u * v * w
+    squares = sum(x**2 * factor for x, factor in zip((u, v, w), a))
+    determinant = d**3 * a[0] * a[1] * a[2] - 9 * d * squares - 54 * sign * u * v * w
+    return {
+        index: sum(
+            int(value) * comb(5 - p, index[0] - p) * comb(5 - q, index[1] - q) * comb(5 - r, index[2] - r)
+            for (p, q, r), value in determinant.terms()
+            if p <= index[0] and q <= index[1] and r <= index[2]
+        )
+        for index in product(range(6), repeat=3)
+    }

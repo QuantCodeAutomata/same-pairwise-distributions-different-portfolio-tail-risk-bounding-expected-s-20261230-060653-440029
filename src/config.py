@@ -84,6 +84,11 @@ THETA_MISSED_BREACH = Fraction(-3, 10)
 TARGET_CUTOFF_BITS = 41
 # Largest admitted width of the target shortfall bracket (section 6.4).
 TARGET_WIDTH = 5e-12
+# Replications of the precision check of Table 3 at the smaller budget, used to
+# measure the Monte Carlo spread of the ratios; not specified in the paper.
+PRECISION_REPLICATIONS = 16 * REPLICATIONS
+# Budget of that check in complete-row cost units (the smaller budget of section 6.4).
+PRECISION_BUDGET = 1300
 # Seed of the random streams; not specified in the paper.
 SEED = 20261230
 # Worker processes of the simulation (computational setting).

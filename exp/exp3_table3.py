@@ -10,6 +10,7 @@ from src import anova, config, evaluation, reference, reporting, simulation, tai
 
 MASSES = (config.Q95, config.Q99)
 STREAM = (3,)
+PRECISION_STREAM = (99,)
 
 
 def independence_targets() -> dict[Fraction, float]:
@@ -53,6 +54,36 @@ def table3_rows(replications: int) -> list[dict]:
     return rows
 
 
+def precision_rows(replications: int) -> list[dict]:
+    """Ratios of an independent, larger run and the spread over blocks of REPLICATIONS."""
+    targets = independence_targets()
+    estimates = simulation.run_replications(
+        config.PRECISION_BUDGET, 0.0, MASSES, replications, PRECISION_STREAM
+    )
+    complete_column, mixed_column = (simulation.PLANS.index(p) for p in ("complete", "mixed"))
+    size = config.REPLICATIONS
+    rows = []
+    for level, q in enumerate(MASSES):
+        errors = estimates[:, :, level] - targets[q]
+        mixed, complete = errors[:, mixed_column], errors[:, complete_column]
+        pooled = evaluation.paired_mse(mixed, complete)
+        blocks = [
+            evaluation.paired_mse(mixed[s : s + size], complete[s : s + size])["ratio"]
+            for s in range(0, replications - size + 1, size)
+        ]
+        paper_ratio, paper_se = reference.TABLE3[(config.PRECISION_BUDGET, str(float(q)))][2:]
+        rows.append({
+            "budget": config.PRECISION_BUDGET, "q": float(q), "replications": replications,
+            "ratio": pooled["ratio"], "paired_se": pooled["paired_se"],
+            "blocks": len(blocks), "block_ratio_min": min(blocks), "block_ratio_max": max(blocks),
+            "block_ratio_sd": float(np.std(blocks, ddof=1)),
+            "paper_ratio": paper_ratio,
+            "paper_gap_in_combined_se": (paper_ratio - pooled["ratio"])
+            / math.hypot(paper_se, pooled["paired_se"]),
+        })
+    return rows
+
+
 def comparison_rows(rows: list[dict]) -> list[dict]:
     """Table 3 and the dollar errors of section 6.4 against the paper."""
     result = []
@@ -83,11 +114,15 @@ def main() -> None:
     """Run the paired replications and write Table 3."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replications", type=int, default=config.REPLICATIONS)
-    rows = table3_rows(parser.parse_args().replications)
+    parser.add_argument("--precision-replications", type=int, default=config.PRECISION_REPLICATIONS)
+    arguments = parser.parse_args()
+    rows = table3_rows(arguments.replications)
     reporting.save_csv("exp3_table3.csv", rows)
     comparison = comparison_rows(rows)
     reporting.save_csv("exp3_comparison.csv", comparison)
-    for row in rows + comparison:
+    precision = precision_rows(arguments.precision_replications)
+    reporting.save_csv("exp3_precision.csv", precision)
+    for row in rows + comparison + precision:
         print(row)
 
 
