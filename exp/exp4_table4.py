@@ -16,7 +16,7 @@ CASES = (
 
 
 def true_shortfall_millions(theta: Fraction) -> float:
-    """True 95% CVaR of f_theta in millions from the exact polynomial pipeline."""
+    """True 95% CVaR of f_theta in millions from the exact polynomial formula (5.2)."""
     value = tail.shortfall_midpoint(config.Q95, theta, config.CUTOFF_BITS)[0]
     return config.MILLIONS_PER_UNIT * value
 

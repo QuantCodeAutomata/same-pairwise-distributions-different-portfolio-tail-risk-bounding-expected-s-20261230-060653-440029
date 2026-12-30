@@ -125,7 +125,7 @@ def test_ratio_strictly_decreases_in_theta(q: Fraction) -> None:
     assert all(left > right for left, right in zip(values[:-1], values[1:]))
 
 
-def test_ratio_shortfall_matches_the_cutoff_pipeline() -> None:
+def test_ratio_shortfall_matches_the_cutoff_bisection() -> None:
     values = ratio.ratio_at_theta(
         config.Q95, Fraction(0), INTERVALS[config.Q95], Fraction(1, 10**13)
     )[0]
