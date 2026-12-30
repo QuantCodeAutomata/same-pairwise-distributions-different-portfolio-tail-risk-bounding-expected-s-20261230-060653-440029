@@ -1,0 +1,5 @@
+theta,admissible,level_tests_max_violation,targeted_tests_max_violation,first_rejecting_level
+-0.6666666666666666,True,0.0,-7.648179378600968e-10,none
+0.6666666666666666,True,0.0,-7.648179378600968e-10,none
+-1.0,False,0.0,1.5964894562546256e-05,none
+1.0,False,0.0,1.5964894562546256e-05,none

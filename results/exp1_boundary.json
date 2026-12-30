@@ -1,0 +1,11 @@
+{
+  "theta_lim_lower": -0.40650183259943634,
+  "theta_lim_upper": -0.40650183259883005,
+  "all_lose_probability_pct": 12.03696900630505,
+  "range_millions": [
+    5.915953800449597,
+    6.317438999747033
+  ],
+  "family_gap": 0.040148519929743554,
+  "limit_inside_range": true
+}

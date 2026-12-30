@@ -1,0 +1,5 @@
+metric,value,paper,difference,verdict
+theta_lim,-0.4065018325991332,-0.40650149999999996,-3.3259913323480106e-07,reproduced
+"P(all desks lose) at theta_lim, %",12.03696900630505,12.037,-3.099369495096482e-05,reproduced
+"lowest 95% CVaR, $M",5.915953800449597,5.916,-4.619955040308099e-05,reproduced
+"highest 95% CVaR, $M",6.317438999747033,6.317,0.00043899974703265343,reproduced

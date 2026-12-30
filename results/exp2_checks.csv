@@ -1,0 +1,4 @@
+metric,holds,detail
+q=0.05: share 3/13 lowers the leading MSE exactly when c=1/5 < c*,True,"c*=0.31954, ratio=0.93660"
+q=0.01: share 3/13 lowers the leading MSE exactly when c=1/5 < c*,True,"c*=0.19397, ratio=1.06796"
+"M_j nondecreasing in b on (0, 2]",True,

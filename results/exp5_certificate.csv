@@ -1,0 +1,9 @@
+q,polynomial,degree_bound,smallest_coefficient,paper_lower_bound,all_positive,exceeds_paper_bound
+0.05,U,12,0.008235313366349847,0.003,True,True
+0.05,Q,44,4.146191160782406e-07,7e-09,True,True
+0.05,NU'-N'U,20,0.0009253592363536816,0.0001,True,True
+0.05,P'Q-PQ',87,1.6090068489110203e-13,1e-17,True,True
+0.01,U,12,0.003261457023349697,0.003,True,True
+0.01,Q,44,7.103620508071119e-09,7e-09,True,True
+0.01,NU'-N'U,20,0.00012396330694000541,0.0001,True,True
+0.01,P'Q-PQ',87,1.5604669669083285e-17,1e-17,True,True

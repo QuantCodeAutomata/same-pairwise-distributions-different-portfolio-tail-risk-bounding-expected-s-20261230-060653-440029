@@ -1,0 +1,7 @@
+metric,holds,detail
+q=0.05: R strictly decreasing on the theta grid,True,201 points
+q=0.01: R strictly decreasing on the theta grid,True,201 points
+q=0.01: mixed plan has the larger limiting MSE for every theta,True,smallest R 1.03306
+crossing lies in the stated 1e-7 bracket,True,"[-0.5906359523, -0.5906359509]"
+"q=0.05, theta=0: F_c/V0 of the r = 1/2 mix is 1 at its break-even price, below c*",True,"break-even 0.258668, c* 0.319536"
+theta -> b covers the family inside the certificate intervals,True,

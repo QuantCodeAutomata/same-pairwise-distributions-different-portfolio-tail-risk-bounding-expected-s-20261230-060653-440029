@@ -1,0 +1,12 @@
+metric,holds,detail
+family range inside the attained interval of A_n at every level,True,"family [0.591595, 0.631744]"
+attained interval inside the outer interval at every level,True,
+attained laws pass the tent tests and pair moments,True,largest residual 1.3e-13
+support of attained laws at most d_n + 2 atoms,True,
+outer interval narrows from the first to the last level,True,
+$6 million limit undecided at every level,True,6 levels
+admissible laws pass all tent tests,True,
+targeted tent tests reject an inadmissible tilt,True,
+inconsistent pair moments give an empty A_1,True,
+sampled outer intervals contain the family range,True,
+simultaneous coverage at least 1 - alpha,True,1.0000

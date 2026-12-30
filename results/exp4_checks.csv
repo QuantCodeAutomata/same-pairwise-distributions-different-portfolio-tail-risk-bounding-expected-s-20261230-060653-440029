@@ -1,0 +1,4 @@
+metric,holds,detail
+all eight error rates exceed one third,True,smallest 34.08%
+every paired standard error is below 0.56 points,True,largest 0.546
+no absolute difference exceeds two paired standard errors,True,largest |difference|/SE 1.88
